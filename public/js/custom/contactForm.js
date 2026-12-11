@@ -6,6 +6,17 @@
   const NAME_MAX_LENGTH = 80;
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+  // A local preview, ?dry=1 or ?test=1 sends no Meta Pixel conversion.
+  const params = new URLSearchParams(window.location.search);
+  const isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname);
+  const DRY_RUN = isLocal || params.get('dry') === '1';
+  const TEST_MODE = params.get('test') === '1';
+
+  function track(event) {
+    if (DRY_RUN || TEST_MODE || typeof window.fbq !== 'function') return;
+    window.fbq('track', event);
+  }
+
   const FIELD_ERROR_MAP = {
     bride: {
       errorIds: ['contact-form-bride-error', 'contact-form-bride-invalid'],
@@ -486,6 +497,9 @@
     })
       .then(function (res) {
         if (res.status >= 200 && res.status < 300) {
+          // The send created the lead and booked its call.
+          track('Lead');
+          if (meetingDate && meetingTime) track('Schedule');
           showSuccess(meetingDate, meetingTime);
           form.reset();
           if (window.MeetingScheduler && window.MeetingScheduler.refresh) {
