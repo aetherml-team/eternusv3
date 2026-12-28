@@ -29,3 +29,7 @@ Then run the app at the root of the repository:
 ```bash
 vercel dev
 ```
+
+## Photos
+
+The site's photos are served from a DigitalOcean Space, not from this repo. See [IMAGES.md](IMAGES.md) for where they live, where the backups are and how to add new ones.
