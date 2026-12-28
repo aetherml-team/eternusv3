@@ -52,10 +52,16 @@ by checksum on 2026-12-28.
 - `public/img/favicon`, `logo`, `map`, `modal`, `ui`: small site assets that
   should stay on the site's own domain. The logo is also used by the customer
   email.
-- `public/img/assets/placesDetails/Dubai/details-1.webp`: used by
-  `project-all.html` as a WebGL texture (`data-texture-src`). That needs a CORS
-  rule on the Space, which is not set, so it is served from the site itself.
-  It is also in the Space.
+- `public/img/assets/placesDetails/Dubai/details-1.webp` and `overlay.mp4`:
+  the background image and video of the slider in `project-all.html`. Those
+  two elements carry the `crossorigin` attribute (the image is also a WebGL
+  texture via `data-texture-src`), so the browser only accepts them from
+  another host if that host sends CORS headers. The Space has no CORS rule,
+  so they are served from the site itself. Both are also in the Space.
+
+  To move them to the CDN later: add a CORS rule in the Space's Settings
+  (origin `*`, methods GET and HEAD), purge the CDN cache, then point the
+  three attributes at the CDN address and test the slider.
 
 ## Adding or replacing photos
 
