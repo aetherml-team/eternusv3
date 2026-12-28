@@ -5,7 +5,7 @@
 
 class HeroRandomizer {
   constructor() {
-    this.heroFolder = 'img/assets/hero/';
+    this.heroFolder = 'https://eternus-landing-photos.sfo3.cdn.digitaloceanspaces.com/img/assets/hero/';
     this.totalImages = 76;
     this.imagesToDisplay = 24;
     this.selectedImages = [];
