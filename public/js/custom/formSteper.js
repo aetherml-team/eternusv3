@@ -126,7 +126,7 @@
     }
     var script = document.createElement('script');
     script.id = 'meeting-scheduler';
-    script.src = 'js/custom/meetingScheduler.js?v=5';
+    script.src = 'js/custom/meetingScheduler.js?v=6';
     script.onload = function () {
       script.dataset.loaded = 'true';
       callback();
