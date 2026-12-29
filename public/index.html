@@ -722,23 +722,8 @@
         <!-- section TESTIMONIALS -->
         <section class="section section-testimonials section-testimonials--films" data-arts-color-theme="dark">
 
-          <div class="section__content">
-            <header class="section-testimonials__header section section-content pb-small container" data-arts-os-animation="true">
-              <div class="row g-0 justify-content-between align-items-end">
-                <div class="col-12 col-lg-3 mb-3 mb-lg-0">
-                  <div class="content-width-1" data-arts-split-text-preset="animatedLines">
-                    <h2 class="h6 my-0">(&emsp;<span data-i18n="sections.testimonials">Testimonials</span>&emsp;)</h2>
-                  </div>
-                </div>
-                <div class="col-12 col-lg-8 col-xl-7 px-lg-0">
-                  <div class="content" data-arts-split-text-preset="animatedLines">
-                    <p class="h5 my-0 section-testimonials__lede" data-i18n="sections.testimonialsIntro">Words from the couples we've had the honor to film.</p>
-                  </div>
-                </div>
-              </div>
-              <div class="w-100 bt-opacity mt-medium" data-arts-os-animation-name="animatedBorderHorizontal"></div>
-            </header>
-
+          <!-- Extra room above and below the photo and quote (inline so no cached stylesheet is involved) -->
+          <div class="section__content" style="padding-block: clamp(1.5rem, 3.5vw, 4.5rem);">
             <div class="slider-testimonials text-center js-slider-testimonials"
               data-arts-component-name="SliderTestimonials" data-arts-component-options="{}"
               data-arts-os-animation="true">
@@ -884,6 +869,79 @@
               </div>
             </div>
           </div>
+            <script>
+              /* Centres the visible photo + quote on desktop, both ways. The quote's lines do not
+                 fill their box, so centring the boxes alone leaves more empty space on
+                 the right. This measures the visible ink and evens out both sides. */
+              (function () {
+                var root = document.querySelector('.js-slider-testimonials');
+                if (!root || !window.matchMedia) return;
+                var desktop = window.matchMedia('(min-width: 992px)');
+                var timer = null;
+
+                function inkRight(el) {
+                  var right = -Infinity;
+                  var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+                  var range = document.createRange();
+                  var node;
+                  while ((node = walker.nextNode())) {
+                    if (!node.nodeValue.trim()) continue;
+                    range.selectNodeContents(node);
+                    var rects = range.getClientRects();
+                    for (var i = 0; i < rects.length; i++) {
+                      if (rects[i].width > 0 && rects[i].right > right) right = rects[i].right;
+                    }
+                  }
+                  return right;
+                }
+
+                function centre() {
+                  var dots = [].slice.call(root.querySelectorAll('.js-slider-testimonials__dot'));
+                  var items = root.querySelectorAll('.js-slider-testimonials__section');
+                  var index = 0;
+                  dots.forEach(function (dot, i) { if (dot.hasAttribute('current')) index = i; });
+                  var dot = dots[index];
+                  var item = items[index];
+                  // The dots row carries a top margin meant for the stacked (phone) layout;
+                  // beside the quote it only pushes the photo below the vertical middle.
+                  var dotsRow = root.querySelector('.js-slider-testimonials__dots');
+                  if (dotsRow) {
+                    if (desktop.matches) dotsRow.style.setProperty('margin-top', '0px', 'important');
+                    else dotsRow.style.removeProperty('margin-top');
+                  }
+                  if (!desktop.matches || !dot || !item) { root.style.paddingLeft = ''; return; }
+
+                  var applied = parseFloat(getComputedStyle(root).paddingLeft) || 0;
+                  var box = root.getBoundingClientRect();
+                  var left = Infinity;
+                  [dot.querySelector('.testimonial-photo-shell'), dot.querySelector('.testimonial-name')].forEach(function (el) {
+                    if (el) left = Math.min(left, el.getBoundingClientRect().left);
+                  });
+                  var right = inkRight(item);
+                  if (!isFinite(left) || !isFinite(right)) return;
+
+                  // Gaps as they would be with no correction: the current padding moves everything by applied / 2.
+                  var leftGap = left - applied / 2 - box.left;
+                  var rightGap = box.right - (right - applied / 2);
+                  var padding = Math.max(0, Math.round(rightGap - leftGap));
+                  root.style.transition = 'padding-left 0.6s ease';
+                  root.style.paddingLeft = padding + 'px';
+                }
+
+                function schedule() {
+                  clearTimeout(timer);
+                  timer = setTimeout(centre, 150);
+                }
+
+                schedule();
+                window.addEventListener('load', schedule);
+                window.addEventListener('resize', schedule);
+                if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+                if (window.MutationObserver) {
+                  new MutationObserver(schedule).observe(root, { subtree: true, childList: true, attributes: true, attributeFilter: ['current'] });
+                }
+              })();
+            </script>
           <div class="section__background section-testimonials__background overflow-hidden js-parallax"
             data-arts-component-name="Parallax"
             data-arts-component-options="{inner: {factor: {y: 0.24}, scale: {from: 1.14, to: 1.05}}}"><img fetchpriority="low" class="lazy of-cover-absolute js-parallax__inner section-testimonials__bg-image" style="opacity: 0.4;"
@@ -1247,8 +1305,8 @@
   <script src="js/custom/footerYear.js"></script>
   <script src="js/hero-randomizer.js?v=2"></script>
   <script src="js/custom/toast.js"></script>
-  <script id="meeting-scheduler" src="js/custom/meetingScheduler.js"></script>
-  <script id="contact-form-js" src="js/custom/contactForm.js?v=2"></script>
+  <script id="meeting-scheduler" src="js/custom/meetingScheduler.js?v=5"></script>
+  <script id="contact-form-js" src="js/custom/contactForm.js?v=3"></script>
   <!-- - TEMPLATE SCRIPTS -->
 </body>
 
