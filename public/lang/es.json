@@ -1,4 +1,7 @@
 {
+  "cta": {
+    "checkAvailability": "Checar disponibilidad"
+  },
   "common": {
     "bookNow": "Reservar Ahora",
     "next": "Siguiente",

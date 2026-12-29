@@ -1,4 +1,7 @@
 {
+  "cta": {
+    "checkAvailability": "Check availability"
+  },
   "common": {
     "bookNow": "Book Now",
     "next": "Next",
