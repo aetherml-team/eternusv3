@@ -567,7 +567,7 @@
     }
     var script = document.createElement('script');
     script.id = 'meeting-scheduler';
-    script.src = 'js/custom/meetingScheduler.js?v=2';
+    script.src = 'js/custom/meetingScheduler.js?v=5';
     script.onload = runScheduler;
     document.body.appendChild(script);
   }

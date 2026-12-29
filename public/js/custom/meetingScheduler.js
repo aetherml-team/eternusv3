@@ -287,7 +287,10 @@
   function renderTimeSlots() {
     const container = document.getElementById('meeting-time-slots');
     if (!container) return;
+    // While a day's times load, hold the height the list had, so the form does not collapse and grow back.
+    const heightBefore = container.offsetHeight;
     container.innerHTML = '';
+    container.style.minHeight = slotsLoading && heightBefore ? heightBefore + 'px' : '';
 
     if (!selectedDate) {
       const hint = document.createElement('p');
@@ -422,6 +425,14 @@
       btn.type = 'button';
       btn.className = 'meeting-scheduler__day';
       btn.textContent = String(day);
+      // The inherited line height is taller than the circle, which drops the number below its
+      // middle. Set here, not in the stylesheet, because the CSS files are cached for a year.
+      btn.style.display = 'inline-flex';
+      btn.style.alignItems = 'center';
+      btn.style.justifyContent = 'center';
+      btn.style.lineHeight = '1';
+      // Digits have no descenders, so the glyph box sits about 1px above the visual middle.
+      btn.style.paddingTop = '2px';
       const past = isPastDate(viewYear, viewMonth + 1, day);
       const unavailable = past || !hasAvailableSlots(key);
       if (unavailable) {
@@ -453,6 +464,13 @@
         });
       }
       daysEl.appendChild(btn);
+    }
+
+    // Always six week rows, so months with four, five or six weeks are the same height.
+    for (let i = startWeekday + daysInMonth; i < 42; i++) {
+      const pad = document.createElement('span');
+      pad.className = 'meeting-scheduler__day meeting-scheduler__day--empty';
+      daysEl.appendChild(pad);
     }
 
     mount.querySelector('[data-nav="prev"]').addEventListener('click', function () {
@@ -498,7 +516,9 @@
         }
       }
       renderCalendar();
-      if (selectedDate) {
+      // Only on first load or reset. Changing month keeps the times already showing for the
+      // selected day; reloading them swapped the list for a "loading" line and made the form jump.
+      if (preselect && selectedDate) {
         fetchDaySlots(selectedDate);
       }
     });
