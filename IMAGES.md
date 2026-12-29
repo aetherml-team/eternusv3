@@ -15,7 +15,7 @@ add photos.
 | Origin address | `https://eternus-landing-photos.sfo3.digitaloceanspaces.com` |
 | Layout | Same paths the repo used, under `img/`: `img/assets/hero/hero-1.webp`, ... |
 | Contents on 2026-12-28 | 1,014 files, 677,400,863 bytes |
-| Contents on 2026-12-29 | 1,021 files, 697,662,785 bytes (7 original cover photos added, see below) |
+| Contents on 2026-12-29 | 1,022 files, 702,694,014 bytes (8 original cover photos added, see below) |
 | Access | Files are public-read, cached for one year (`public, max-age=31536000, immutable`) |
 
 The pages reference the CDN address directly, for example:
@@ -50,9 +50,9 @@ by checksum on 2026-12-28.
 
 ## Original cover photos added on 2026-12-29
 
-Seven full-quality JPG frames for the home page covers were added to the Space
-and to the Desktop folder, each in an `originals/` folder next to that couple's
-other photos. They are **not** in git history, because they were never in the
+Eight full-quality JPG frames for the home page covers were added to the Space
+and to the Desktop folder, each in an `originals/` folder next to the photos
+it belongs with. They are **not** in git history, because they were never in the
 repo: the Space and the Desktop folder are their only copies (they came from a
 download named `myairbridge-9XclFd6rDdn`). Both copies were checked by size and
 checksum after the upload.
@@ -68,6 +68,11 @@ The home page covers use them as they are, with no resizing or compression.
 | `Gaby&Tono/originals/Highlightsedit2_01_00_53_00.jpg` | 3840x2160, 4.3 MB | Gaby & Toño cover |
 | `Domi&Tavo/originals/TeaserDomi&Tavo_01_00_44_16.jpg` | 1920x1080, 1.0 MB | Domi & Tavo cover |
 | `Domi&Tavo/originals/TeaserDomi&Tavo_01_00_10_01.jpg` | 1920x1080, 1.1 MB | not used yet |
+
+One more is under `img/assets/places/`: `places/originals/SelectsBodaDimi_03_37_11_10.jpg`
+(3840x2160, 5.0 MB), the Valle de Guadalupe card in "Around the world". It replaced
+`places/VDG.webp`, which is still in the Space. A smaller 2400x1350 copy of the same
+frame already existed as `Fer-Ricky/SelectsBodaDimi_03_37_11_10.jpg`.
 
 The previous covers (`Fer-Ricky/Fer-Ricky.webp`, `JulyTyV2/1.webp`,
 `Gaby&Tono/gaby-tonio-portada.webp`, `Domi&Tavo/Domi&Tavo.webp`) are still in
