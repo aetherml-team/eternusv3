@@ -723,22 +723,6 @@
         <section class="section section-testimonials section-testimonials--films" data-arts-color-theme="dark">
 
           <div class="section__content">
-            <header class="section-testimonials__header section section-content pb-small container" data-arts-os-animation="true">
-              <div class="row g-0 justify-content-between align-items-end">
-                <div class="col-12 col-lg-3 mb-3 mb-lg-0">
-                  <div class="content-width-1" data-arts-split-text-preset="animatedLines">
-                    <h2 class="h6 my-0">(&emsp;<span data-i18n="sections.testimonials">Testimonials</span>&emsp;)</h2>
-                  </div>
-                </div>
-                <div class="col-12 col-lg-8 col-xl-7 px-lg-0">
-                  <div class="content" data-arts-split-text-preset="animatedLines">
-                    <p class="h5 my-0 section-testimonials__lede" data-i18n="sections.testimonialsIntro">Words from the couples we've had the honor to film.</p>
-                  </div>
-                </div>
-              </div>
-              <div class="w-100 bt-opacity mt-medium" data-arts-os-animation-name="animatedBorderHorizontal"></div>
-            </header>
-
             <div class="slider-testimonials text-center js-slider-testimonials"
               data-arts-component-name="SliderTestimonials" data-arts-component-options="{}"
               data-arts-os-animation="true">
@@ -885,7 +869,7 @@
             </div>
           </div>
             <script>
-              /* Centres the visible photo + quote on desktop. The quote's lines do not
+              /* Centres the visible photo + quote on desktop, both ways. The quote's lines do not
                  fill their box, so centring the boxes alone leaves more empty space on
                  the right. This measures the visible ink and evens out both sides. */
               (function () {
@@ -917,6 +901,13 @@
                   dots.forEach(function (dot, i) { if (dot.hasAttribute('current')) index = i; });
                   var dot = dots[index];
                   var item = items[index];
+                  // The dots row carries a top margin meant for the stacked (phone) layout;
+                  // beside the quote it only pushes the photo below the vertical middle.
+                  var dotsRow = root.querySelector('.js-slider-testimonials__dots');
+                  if (dotsRow) {
+                    if (desktop.matches) dotsRow.style.setProperty('margin-top', '0px', 'important');
+                    else dotsRow.style.removeProperty('margin-top');
+                  }
                   if (!desktop.matches || !dot || !item) { root.style.paddingLeft = ''; return; }
 
                   var applied = parseFloat(getComputedStyle(root).paddingLeft) || 0;
