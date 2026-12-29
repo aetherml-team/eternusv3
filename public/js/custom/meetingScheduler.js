@@ -19,6 +19,8 @@
   let daySlots = [];
   let slotsLoading = false;
   let slotsError = false;
+  // True while the selected day was picked for the visitor, not clicked by them.
+  let autoSelected = false;
 
   function getLocale() {
     const lang = window.i18n && window.i18n.currentLang ? window.i18n.currentLang : 'en';
@@ -342,6 +344,19 @@
 
     container.appendChild(grid);
 
+    if (!hasSlot && autoSelected) {
+      // The day picked for the visitor has no times left: go back to the neutral state.
+      autoSelected = false;
+      selectedTime = null;
+      selectedSlotUtc = null;
+      selectedDate = null;
+      syncHiddenInputs();
+      updateDateDisplay();
+      renderCalendar();
+      renderTimeSlots();
+      return;
+    }
+
     if (!hasSlot) {
       const noSlots = document.createElement('p');
       noSlots.className = 'meeting-scheduler__hint text-muted small mt-2 mb-0';
@@ -423,6 +438,7 @@
           btn.classList.add('meeting-scheduler__day--today');
         }
         btn.addEventListener('click', function () {
+          autoSelected = false;
           selectedDate = key;
           selectedTime = null;
           selectedSlotUtc = null;
@@ -458,8 +474,29 @@
     });
   }
 
-  function loadMonthAndRender() {
+  // Today if it still has open times, otherwise the next day of the current month that does.
+  function firstAvailableDateKey() {
+    const today = todayParts();
+    if (viewYear !== today.year || viewMonth !== today.month - 1) return null;
+    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+    for (let day = today.day; day <= daysInMonth; day++) {
+      const key = dateKey(viewYear, viewMonth + 1, day);
+      if (hasAvailableSlots(key)) return key;
+    }
+    return null;
+  }
+
+  // preselect: on first load and after a reset, pick a day so its times show without a click.
+  function loadMonthAndRender(preselect) {
     fetchMonthAvailability(viewYear, viewMonth).then(function () {
+      if (preselect && !selectedDate) {
+        selectedDate = firstAvailableDateKey();
+        if (selectedDate) {
+          autoSelected = true;
+          syncHiddenInputs();
+          updateDateDisplay();
+        }
+      }
       renderCalendar();
       if (selectedDate) {
         fetchDaySlots(selectedDate);
@@ -492,7 +529,7 @@
     syncHiddenInputs();
     updateDateDisplay();
     updateTimezoneLabel();
-    loadMonthAndRender();
+    loadMonthAndRender(true);
     initialized = true;
   }
 
@@ -526,7 +563,7 @@
       init({ force: true });
       return;
     }
-    loadMonthAndRender();
+    loadMonthAndRender(true);
     renderTimeSlots();
   }
 
