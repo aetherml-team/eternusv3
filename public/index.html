@@ -151,7 +151,11 @@
     </div>
   </div>
   <!-- - PAGE PRELOADER -->
-  <!-- Intro animation plays once per visit: skipped when coming back to the home page in the same tab (a reload plays it again) -->
+  <script src="js/custom/introSkip.js?v=1"></script>
+  <!-- Intro animation plays once per visit: skipped when coming back to the home page in the same tab (a reload plays it again).
+       The intro is skipped by taking its element out of the page, which is how pages without an intro (Terms, Privacy) already load.
+       Marking it for js/app.js to skip is not enough: browsers keep app.js for a year, so a returning visitor can still be running
+       a copy from before app.js learned to read the mark, and that copy plays the intro anyway. -->
   <script>
     (function () {
       try {
@@ -159,8 +163,7 @@
         var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
         var isReload = !!nav && nav.type === 'reload';
         if (el && sessionStorage.getItem('eternus-intro-seen') && !isReload) {
-          el.setAttribute('data-preloader-skip', '');
-          el.style.display = 'none';
+          el.parentNode.removeChild(el);
         }
         sessionStorage.setItem('eternus-intro-seen', '1');
       } catch (e) { }
