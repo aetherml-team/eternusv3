@@ -551,6 +551,7 @@
     updateTimezoneLabel();
     loadMonthAndRender(true);
     initialized = true;
+    refreshWhenTranslationsLoad();
   }
 
   function initIfNeeded() {
@@ -627,6 +628,27 @@
   window.addEventListener('i18n:languageChange', function () {
     if (initialized) refreshLocale();
   });
+
+  // On first load the language file can arrive after the calendar has drawn, and no event
+  // announces it. Until it does, texts built here (the time zone line) fall back to English
+  // even on the Spanish site. Wait for it, then redraw once.
+  function translationsLoaded() {
+    return !!(window.i18n && window.i18n.translations && Object.keys(window.i18n.translations).length);
+  }
+
+  function refreshWhenTranslationsLoad() {
+    if (!window.i18n || translationsLoaded()) return;
+    let tries = 0;
+    const timer = setInterval(function () {
+      tries += 1;
+      if (translationsLoaded()) {
+        clearInterval(timer);
+        if (initialized && isMounted()) refreshLocale();
+      } else if (tries > 100) {
+        clearInterval(timer);
+      }
+    }, 150);
+  }
 
   function tryInitIfActiveStep() {
     if (document.getElementById('contactForm') && document.getElementById('meeting-calendar')) {
