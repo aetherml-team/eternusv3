@@ -74,6 +74,21 @@ One more is under `img/assets/places/`: `places/originals/SelectsBodaDimi_03_37_
 `places/VDG.webp`, which is still in the Space. A smaller 2400x1350 copy of the same
 frame already existed as `Fer-Ricky/SelectsBodaDimi_03_37_11_10.jpg`.
 
+## Gaby & Toño gallery originals added on 2026-12-30
+
+The Gaby & Toño gallery uses 47 full-quality JPG frames (3840x2160, 180,817,758
+bytes in all), with no resizing or compression. They are in the Space under
+`img/assets/wedingDetails/Gaby&Tono/gallery/` and in the Desktop folder under
+`assets/wedingDetails/Gaby&Tono/gallery/`, checked file by file by size and
+checksum. Like the cover originals, they have **no copy in git history**; they
+came from a download named `gabyandtono-photo-download-1of1`.
+
+With them the Space holds 1,069 files, 883,511,772 bytes.
+
+The gallery no longer uses the old compressed `Gaby&Tono/1.webp` to `26.webp`,
+except `8.webp` and `12.webp`, which are still the poster images of the two
+films further down that page. `Hero.webp` is still the page's opening image.
+
 The previous covers (`Fer-Ricky/Fer-Ricky.webp`, `JulyTyV2/1.webp`,
 `Gaby&Tono/gaby-tonio-portada.webp`, `Domi&Tavo/Domi&Tavo.webp`) are still in
 the Space.
