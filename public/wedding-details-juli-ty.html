@@ -2437,7 +2437,20 @@
   <script src="js/framework.js"></script>
   <script src="js/app.js"></script>
   <script src="js/custom/weddingFilmsLuxury.js"></script>
-  <!-- Grid Layout CSS: 4-column gallery so all photos display -->
+  <!-- Grid Layout CSS: 4 columns with mixed sizes (wide, tall, full-width), in the manner of the
+       Fer & Ricky gallery. That page names 25 areas by hand; with 80 photos here the sizes come
+       from a pattern that repeats every 20 photos and fills 8 rows exactly:
+
+         1  2  2  3      tall (1), wide (2), single (3)
+         1  4  5  5      single (4), wide (5)
+         6  6  6  7      three wide (6)
+         8  9  9 10
+        11 11 11 11      full width (11)
+        12 13 14 14
+        15 15 16 17
+        18 19 19 20
+
+       The photos are shuffled on each visit, so which photo gets which size changes. -->
   <style id="grid-layout-styles">
     @media screen and (max-width: 1023px) {
       .grid_gallery_container {
@@ -2455,10 +2468,32 @@
         display: grid !important;
         grid-template-columns: repeat(4, 1fr) !important;
         grid-auto-rows: 320px !important;
+        grid-auto-flow: row dense !important;
       }
       .grid_gallery_container .item {
         min-height: 320px !important;
         grid-area: auto !important;
+      }
+      /* tall */
+      .grid_gallery_container .item:nth-child(20n + 1) {
+        grid-row: span 2 !important;
+      }
+      /* wide */
+      .grid_gallery_container .item:nth-child(20n + 2),
+      .grid_gallery_container .item:nth-child(20n + 5),
+      .grid_gallery_container .item:nth-child(20n + 9),
+      .grid_gallery_container .item:nth-child(20n + 14),
+      .grid_gallery_container .item:nth-child(20n + 15),
+      .grid_gallery_container .item:nth-child(20n + 19) {
+        grid-column: span 2 !important;
+      }
+      /* three wide */
+      .grid_gallery_container .item:nth-child(20n + 6) {
+        grid-column: span 3 !important;
+      }
+      /* full width */
+      .grid_gallery_container .item:nth-child(20n + 11) {
+        grid-column: 1 / -1 !important;
       }
     }
     @media screen and (min-width: 1440px) {
