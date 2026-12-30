@@ -127,6 +127,18 @@
     return cleaned.replace(/\s+/g, ' ').trim();
   }
 
+  // Same rules as sanitizePersonName, but a single space at the end is kept.
+  function sanitizePersonNameWhileTyping(value) {
+    var str = value || '';
+    var cleaned;
+    try {
+      cleaned = str.replace(/[^\p{L}\s]/gu, '');
+    } catch (e) {
+      cleaned = str.replace(/[^a-zA-ZÀ-ÿ\u00f1\u00d1\s]/g, '');
+    }
+    return cleaned.replace(/\s+/g, ' ').replace(/^ /, '');
+  }
+
   function isValidPersonName(value) {
     var name = sanitizePersonName(value);
     if (name.length < NAME_MIN_LENGTH || name.length > NAME_MAX_LENGTH) return false;
@@ -168,10 +180,26 @@
     });
 
     input.addEventListener('input', function () {
-      var sanitized = sanitizePersonName(input.value);
-      if (sanitized !== input.value) input.value = sanitized;
+      // While typing, keep one space at the end: trimming it here removed every space the
+      // moment it was typed, so "Ana Maria" could not be entered. The full clean-up, which
+      // drops a space left at the end, runs when the field loses focus and on submit.
+      var sanitized = sanitizePersonNameWhileTyping(input.value);
+      if (sanitized !== input.value) {
+        var caret = input.selectionStart;
+        var removed = input.value.length - sanitized.length;
+        input.value = sanitized;
+        if (typeof caret === 'number') {
+          var position = Math.max(0, caret - removed);
+          try { input.setSelectionRange(position, position); } catch (e) { /* not focusable */ }
+        }
+      }
       clearFieldIfValid(input.name === 'bride_name' ? 'bride' : 'groom');
       updateSubmitButton();
+    });
+
+    input.addEventListener('blur', function () {
+      var sanitized = sanitizePersonName(input.value);
+      if (sanitized !== input.value) input.value = sanitized;
     });
 
     input.addEventListener('paste', function (e) {
