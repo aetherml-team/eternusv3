@@ -212,11 +212,83 @@ class i18n {
   translateDOM() {
     if (this._isTranslating) return;
     this._isTranslating = true;
+    let splitTexts = [];
     try {
+      // The theme splits animated text into lines and keeps its own copy of the text as it was
+      // before the split. Whenever the layout shifts it puts that copy back and splits again.
+      // If we only rewrote the text on screen, the copy would stay in the old language: the theme
+      // would restore it, we would translate it again, and the page would re-render without end
+      // (worst on phones, where a translation changes how the lines wrap). So for split texts
+      // that are about to change we let the theme undo its split, translate the plain text, and
+      // split again, which also refreshes its copy.
+      splitTexts = this._splitTextsToRefresh();
+      splitTexts.forEach((instance) => {
+        try { instance.destroy(); } catch (e) {}
+      });
       this._translateDOM();
     } finally {
+      splitTexts.forEach((instance) => {
+        try { instance.init(); } catch (e) {}
+      });
       this._isTranslating = false;
     }
+  }
+
+  /** Text without markup, for comparing a translation against what is on screen. */
+  _plainText(html) {
+    if (html.indexOf('<') === -1 && html.indexOf('&') === -1) return html;
+    const tmp = document.createElement('div');
+    tmp.innerHTML = html;
+    return tmp.textContent;
+  }
+
+  /** Same words, ignoring spacing: splitting text into lines drops the space at each line end. */
+  _sameText(a, b) {
+    return String(a).replace(/\s+/g, '') === String(b).replace(/\s+/g, '');
+  }
+
+  _isSplitIntoLines(el) {
+    return !!el.querySelector('[class*="js-arts-split-text"]');
+  }
+
+  /** Whether _translateDOM would rewrite this element. Keep in step with the writes there. */
+  _needsTranslation(el) {
+    const translation = this.t(el.getAttribute('data-i18n'));
+    const wrapTag = el.getAttribute('data-i18n-wrap');
+    if (wrapTag) return !(this._sameText(el.textContent, this._plainText(translation)) && el.querySelector(wrapTag));
+    if (this._isSplitIntoLines(el)) return !this._sameText(el.textContent, this._plainText(translation));
+    if (translation.includes('<')) return el.innerHTML !== translation;
+    return el.textContent !== translation;
+  }
+
+  /** The theme's split-text objects whose text is about to be rewritten. */
+  _splitTextsToRefresh() {
+    const found = [];
+    try {
+      const manager = window.app && window.app.componentsManager;
+      if (!manager || !manager.instances) return found;
+
+      const stale = Array.from(document.querySelectorAll('[data-i18n]')).filter((el) => this._needsTranslation(el));
+      if (!stale.length) return found;
+
+      const seen = [];
+      const visit = (component, depth) => {
+        if (!component || depth > 8 || seen.indexOf(component) !== -1) return;
+        seen.push(component);
+        (component.splitTextInstance || []).forEach((instance) => {
+          if (!instance || !instance.initialized || typeof instance.destroy !== 'function') return;
+          const container = instance.containerElement;
+          if (!container || !document.contains(container)) return;
+          if (stale.some((el) => container === el || container.contains(el))) found.push(instance);
+        });
+        (component.components || []).forEach((child) => visit(child, depth + 1));
+      };
+      Object.keys(manager.instances).forEach((group) => {
+        const list = manager.instances[group];
+        (Array.isArray(list) ? list : []).forEach((component) => visit(component, 0));
+      });
+    } catch (e) {}
+    return found;
   }
 
   _translateDOM() {
@@ -234,7 +306,7 @@ class i18n {
         // Skip if the wrapper already holds the correct translation. Rewriting
         // would destroy child structure added by other scripts (e.g. GSAP
         // split-text lines) and reset their animation state.
-        if (el.textContent === translation && el.querySelector(wrapTag)) {
+        if (this._sameText(el.textContent, this._plainText(translation)) && el.querySelector(wrapTag)) {
           continue;
         }
         const allowHtml = el.hasAttribute('data-i18n-wrap-allow-html');
@@ -246,13 +318,15 @@ class i18n {
               .replace(/</g, '&lt;')
               .replace(/>/g, '&gt;');
         el.innerHTML = '<' + wrapTag + cls + '>' + inner + '</' + wrapTag + '>';
+      } else if (this._isSplitIntoLines(el)) {
+        // The theme has split this text into lines. Only rewrite when the words actually differ,
+        // so repeated passes don't wipe the split (and restart its animation) for nothing.
+        if (!this._sameText(el.textContent, this._plainText(translation))) el.innerHTML = translation;
       } else if (translation.includes('<')) {
         if (el.innerHTML !== translation) el.innerHTML = translation;
       } else if (el.innerHTML.includes('<')) {
-        // Element already contains markup (e.g. split-text lines) but the
-        // translation is plain text. Only rewrite when the visible text
-        // actually differs, so we don't wipe another script's DOM structure
-        // on repeated translation passes.
+        // Element already contains markup but the translation is plain text. Only rewrite when
+        // the visible text actually differs.
         if (el.textContent !== translation) el.innerHTML = translation;
       } else if (el.textContent !== translation) {
         el.textContent = translation;
