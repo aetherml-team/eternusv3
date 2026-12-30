@@ -151,6 +151,21 @@
     </div>
   </div>
   <!-- - PAGE PRELOADER -->
+  <!-- Intro animation plays once per visit: skipped when coming back to the home page in the same tab (a reload plays it again) -->
+  <script>
+    (function () {
+      try {
+        var el = document.getElementById('js-preloader');
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        var isReload = !!nav && nav.type === 'reload';
+        if (el && sessionStorage.getItem('eternus-intro-seen') && !isReload) {
+          el.setAttribute('data-preloader-skip', '');
+          el.style.display = 'none';
+        }
+        sessionStorage.setItem('eternus-intro-seen', '1');
+      } catch (e) { }
+    })();
+  </script>
   <div data-barba="wrapper">
     <!-- PAGE HEADER -->
     <header class="header header_overlay-logo-center-burger-right js-header" id="page-header"
@@ -365,21 +380,6 @@
         <!-- - section ARC IMAGES -->
         <!-- section IMAGES -->
         <section class="section section-demo-images" data-arts-component-name="Content" data-arts-os-animation="true">
-          <!-- Marquee header -->
-          <div class="marquee-header overflow-hidden js-marquee-header" data-arts-component-name="MarqueeHeader"
-            data-arts-component-options="{}" data-arts-os-animation="true">
-            <div class="marquee-header__inner js-marquee-header__wrapper">
-              <div class="marquee-header__lane js-marquee-header__list-lane mb-2"
-                data-arts-infinite-list-options="{inverse: false}" data-arts-os-animation-name="animatedRevealBottom">
-                <div class="marquee-header__item d-inline-block js-marquee-header__list-item">
-                  <h2 class="my-0 mx-2 js-marquee-header__label h2" data-i18n="sections.eternalWeddings">Eternal
-                    Weddings
-                  </h2>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- - Marquee header -->
           <div class="section-portfolio-grid__col-grid col-12 js-grid__col-grid highlights-grid-wrapper">
             <div class="row g-0 js-grid__container highlights-grid-row" data-ajax-transition="flyingImage">
               <div class="col-12 js-grid__item category-outdoors highlights-grid-item">
