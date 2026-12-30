@@ -118,6 +118,23 @@ The page still uses three old compressed files outside the gallery:
 `TeaserEdit_01_00_27_12.webp` (opening image) and `TeaserEdit_01_00_06_00.webp`
 and `TeaserEdit_01_00_22_20.webp` (film posters).
 
+## Domi & Tavo gallery originals added on 2026-12-30
+
+The Domi & Tavo gallery uses 64 original JPG frames (1920x1080, 69,117,050
+bytes in all), with no resizing or compression: 39 from the civil ceremony and
+25 from the wedding. They are in the Space under
+`img/assets/wedingDetails/Domi&Tavo/gallery/` and in the Desktop folder under
+`assets/wedingDetails/Domi&Tavo/gallery/`, checked file by file by size and
+checksum. They have **no copy in git history**; they came from a download
+named `domiandtavo-photo-download-1of1` (folders `Civil_Frames` and
+`Wedding_Frames`).
+
+With them the Space holds 1,147 files, 1,251,355,867 bytes.
+
+The page still uses two old compressed files outside the gallery: `Hero.webp`
+(opening image) and `8.webp` (film poster). The home page still uses
+`Testimonial.webp`.
+
 The previous covers (`Fer-Ricky/Fer-Ricky.webp`, `JulyTyV2/1.webp`,
 `Gaby&Tono/gaby-tonio-portada.webp`, `Domi&Tavo/Domi&Tavo.webp`) are still in
 the Space.
