@@ -783,7 +783,8 @@ window.app = {
 			const el = document.querySelector('#js-preloader');
 
 			if (el) {
-				if (app.shouldLoadPreloader()) {
+				// data-preloader-skip is set by the home page when its intro already played in this tab
+				if (app.shouldLoadPreloader() && !el.hasAttribute('data-preloader-skip')) {
 					app.componentsManager.loadComponent({
 						el,
 						loadInnerComponents: true,

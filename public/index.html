@@ -151,6 +151,21 @@
     </div>
   </div>
   <!-- - PAGE PRELOADER -->
+  <!-- Intro animation plays once per visit: skipped when coming back to the home page in the same tab (a reload plays it again) -->
+  <script>
+    (function () {
+      try {
+        var el = document.getElementById('js-preloader');
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        var isReload = !!nav && nav.type === 'reload';
+        if (el && sessionStorage.getItem('eternus-intro-seen') && !isReload) {
+          el.setAttribute('data-preloader-skip', '');
+          el.style.display = 'none';
+        }
+        sessionStorage.setItem('eternus-intro-seen', '1');
+      } catch (e) { }
+    })();
+  </script>
   <div data-barba="wrapper">
     <!-- PAGE HEADER -->
     <header class="header header_overlay-logo-center-burger-right js-header" id="page-header"
