@@ -34,6 +34,16 @@
   </script>
   <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1873078890364757&ev=PageView&noscript=1" /></noscript>
   <!-- End Meta Pixel Code -->
+  <style>
+    /* The header bar is fixed over the page and about 68px tall. The section's top padding grows
+       with the screen (50px on a phone, 180px on a wide desktop), so below about 1050px wide the
+       "( Legal )" label slid under the bar. This keeps the same growing padding but never lets it
+       drop under 108px (the bar plus a 40px gap).
+       Lives here, not in custom-styles.css, because browsers keep that file for a year. */
+    .legal-page.py-large {
+      padding-top: max(108px, min(180px, calc(50px + (100vw - 360px) * 130 / 1560))) !important;
+    }
+  </style>
 </head>
 
 <body>
