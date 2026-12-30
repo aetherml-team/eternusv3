@@ -139,6 +139,27 @@ The previous covers (`Fer-Ricky/Fer-Ricky.webp`, `JulyTyV2/1.webp`,
 `Gaby&Tono/gaby-tonio-portada.webp`, `Domi&Tavo/Domi&Tavo.webp`) are still in
 the Space.
 
+## Old Fer & Ricky and Domi & Tavo photos removed on 2026-12-30
+
+Once both galleries were live on the originals, the old files directly under
+each wedding's folder in the Space were deleted: 71 under
+`img/assets/wedingDetails/Fer-Ricky/` and 67 under
+`img/assets/wedingDetails/Domi&Tavo/` (138 files, 108,275,309 bytes).
+
+Before deleting, each of the 138 was confirmed to be in the Desktop folder
+with the same size and checksum, and in git history at commit `2a6cd99` under
+`public/img/assets/wedingDetails/`. So they can be recovered from either
+place.
+
+Kept in the Space because pages still use them:
+
+- `Fer-Ricky/`: `TeaserEdit_01_00_27_12.webp`, `TeaserEdit_01_00_06_00.webp`,
+  `TeaserEdit_01_00_22_20.webp`, plus `gallery/` (83) and `originals/` (2).
+- `Domi&Tavo/`: `Hero.webp`, `8.webp`, `Testimonial.webp`, plus `gallery/`
+  (64) and `originals/` (2).
+
+The Space now holds 1,009 files, 1,143,080,558 bytes.
+
 ## What is still in the repo
 
 - `public/img/favicon`, `logo`, `map`, `modal`, `ui`: small site assets that
