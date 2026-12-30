@@ -83,11 +83,23 @@ bytes in all), with no resizing or compression. They are in the Space under
 checksum. Like the cover originals, they have **no copy in git history**; they
 came from a download named `gabyandtono-photo-download-1of1`.
 
-With them the Space holds 1,069 files, 883,511,772 bytes.
+With them the Space held 1,069 files, 883,511,772 bytes.
 
-The gallery no longer uses the old compressed `Gaby&Tono/1.webp` to `26.webp`,
-except `8.webp` and `12.webp`, which are still the poster images of the two
-films further down that page. `Hero.webp` is still the page's opening image.
+### Old compressed Gaby & Toño photos deleted from the Space on 2026-12-30
+
+Once the new gallery was live, 69 old compressed files were deleted from the
+Space under `img/assets/wedingDetails/Gaby&Tono/`: `1.webp` to `26.webp`
+except 8 and 12 (24 files), and `1.jpg` to `45.jpg` (45 files, used by no
+page). The Space now holds 1,000 files, 875,976,940 bytes.
+
+They are **not** lost: all 69 are still in the Desktop folder and in git
+history at `2a6cd99`. From this point the Desktop folder and git history hold
+files the Space does not, so the three copies are no longer identical.
+
+Kept in the Space for that wedding: `8.webp` and `12.webp` (poster images of
+the two films further down the page), `Hero.webp` and `Hero.jpg`, both
+`gaby-tonio-portada` files, `Testimonial.jpg`, the two PNGs, `gallery/` and
+`originals/`.
 
 The previous covers (`Fer-Ricky/Fer-Ricky.webp`, `JulyTyV2/1.webp`,
 `Gaby&Tono/gaby-tonio-portada.webp`, `Domi&Tavo/Domi&Tavo.webp`) are still in
