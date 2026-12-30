@@ -82,6 +82,15 @@
     });
 
     input.addEventListener('input', function () {
+      // Keep one space at the end while typing; trimming it here made spaces impossible to type.
+      var sanitized = sanitizePersonName(input.value);
+      if (/\s$/.test(input.value) && sanitized) sanitized += ' ';
+      if (sanitized !== input.value) {
+        input.value = sanitized;
+      }
+    });
+
+    input.addEventListener('blur', function () {
       var sanitized = sanitizePersonName(input.value);
       if (sanitized !== input.value) {
         input.value = sanitized;
